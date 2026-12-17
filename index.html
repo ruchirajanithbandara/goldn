@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Spot Gold Signal Pro</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+      margin: 0;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .app {
+      width: 100%;
+      max-width: 440px;
+      background: #131c31;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+      border: 1px solid #1e293b;
+      height: fit-content;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #facc15;
+    }
+    .badge {
+      background: #1e293b;
+      color: #94a3b8;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .price-box {
+      text-align: center;
+      background: #0f172a;
+      padding: 18px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      border: 1px solid #1e293b;
+    }
+    .price {
+      font-size: 2.3rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+    }
+    .sub-price {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .tf-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tf-btn {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tf-btn.active {
+      background: #facc15;
+      color: #0f172a;
+      border-color: #facc15;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat {
+      background: #0f172a;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #1e293b;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .stat-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .signal-box {
+      padding: 16px;
+      border-radius: 14px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+    .wait { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .buy { background: #14532d; color: #4ade80; border: 1px solid #22c55e; }
+    .checks {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+    }
+    .check-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #1e293b;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .ok { color: #4ade80; font-weight: bold; }
+    .no { color: #f87171; font-weight: bold; }
+    .refresh-btn {
+      width: 100%;
+      padding: 14px;
+      background: #facc15;
+      color: #0f172a;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .refresh-btn:active { opacity: 0.85; }
+    .footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h2>PAXG / USDT</h2>
+      <span class="badge">Binance Spot Live</span>
+    </div>
+
+    <div class="price-box">
+      <div id="price" class="price">Loading...</div>
+      <div id="updated" class="sub-price">Fetching live data...</div>
+    </div>
+
+    <div class="tf-row">
+      <button class="tf-btn" onclick="setTF('15m', this)">15m</button>
+      <button class="tf-btn active" onclick="setTF('1h', this)">1H</button>
+      <button class="tf-btn" onclick="setTF('4h', this)">4H</button>
+    </div>
+
+    <div class="grid">
+      <div class="stat">
+        <div class="stat-label">50 EMA</div>
+        <div id="ema50" class="stat-val">-</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">200 EMA</div>
+        <div id="ema200" class="stat-val">-</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">RSI (14)</div>
+        <div id="rsi" class="stat-val">-</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Trend Status</div>
+        <div id="trend" class="stat-val">-</div>
+      </div>
+    </div>
+
+    <div id="signal" class="signal-box wait">Checking strategy rules...</div>
+
+    <div class="checks">
+      <div class="check-item"><span>Price > 200 EMA (Uptrend)</span><span id="c1">-</span></div>
+      <div class="check-item"><span>Near 50 EMA (Pullback Zone)</span><span id="c2">-</span></div>
+      <div class="check-item"><span>RSI Dip < 40 & Recovery</span><span id="c3">-</span></div>
+      <div class="check-item"><span>Bullish Trigger Candle</span><span id="c4">-</span></div>
+    </div>
+
+    <button class="refresh-btn" onclick="loadData()">Refresh Signal Now</button>
+    <div class="footer">Auto-refresh every 60s • Verify Support & News before entry</div>
+  </div>
+
+  <script>
+    let currentTF = '1h';
+
+    function setTF(tf, btn) {
+      currentTF = tf;
+      document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      loadData();
+    }
+
+    function calcEMA(data, period) {
+      const k = 2 / (period + 1);
+      let ema = data.slice(0, period).reduce((a, b) => a + b, 0) / period;
+      for (let i = period; i < data.length; i++) {
+        ema = data[i] * k + ema * (1 - k);
+      }
+      return ema;
+    }
+
+    function calcRSI(closes, period = 14) {
+      let gains = 0, losses = 0;
+      for (let i = closes.length - period; i < closes.length; i++) {
+        const diff = closes[i] - closes[i - 1];
+        if (diff >= 0) gains += diff;
+        else losses -= diff;
+      }
+      if (losses === 0) return 100;
+      const rs = (gains / period) / (losses / period);
+      return 100 - (100 / (1 + rs));
+    }
+
+    function setCheck(id, pass) {
+      const el = document.getElementById(id);
+      el.textContent = pass ? "PASS ✓" : "NO ✗";
+      el.className = pass ? "ok" : "no";
+    }
+
+    async function loadData() {
+      try {
+        const url = `https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=${currentTF}&limit=250`;
+        const res = await fetch(url);
+        const klines = await res.json();
+
+        const closes = klines.map(k => parseFloat(k[4]));
+        const opens = klines.map(k => parseFloat(k[1]));
+
+        const lastClose = closes[closes.length - 1];
+        const prevClose = closes[closes.length - 2];
+        const lastOpen = opens[opens.length - 1];
+
+        const ema50 = calcEMA(closes, 50);
+        const ema200 = calcEMA(closes, 200);
+        const rsi = calcRSI(closes, 14);
+        const prevRsi = calcRSI(closes.slice(0, -1), 14);
+
+        const c1 = lastClose > ema200;
+        const c2 = lastClose >= ema50 * 0.992 && lastClose <= ema50 * 1.015;
+        const c3 = prevRsi < 42 && rsi >= 40;
+        const c4 = lastClose > lastOpen && lastClose > prevClose;
+
+        document.getElementById("price").textContent = "$" + lastClose.toFixed(2);
+        document.getElementById("ema50").textContent = "$" + ema50.toFixed(2);
+        document.getElementById("ema200").textContent = "$" + ema200.toFixed(2);
+        document.getElementById("rsi").textContent = rsi.toFixed(2);
+        document.getElementById("trend").textContent = c1 ? "BULLISH" : "BEARISH";
+        document.getElementById("trend").style.color = c1 ? "#4ade80" : "#f87171";
+
+        setCheck("c1", c1);
+        setCheck("c2", c2);
+        setCheck("c3", c3);
+        setCheck("c4", c4);
+
+        const sig = document.getElementById("signal");
+        if (c1 && c2 && c3 && c4) {
+          sig.className = "signal-box buy";
+          sig.textContent = "🚨 BUY SETUP DETECTED! Check Support & set SL/TP (1:2)";
+        } else {
+          sig.className = "signal-box wait";
+          sig.textContent = "WAIT — සියලුම කොන්දේසි සම්පූර්ණ වී නැත";
+        }
+
+        const now = new Date().toLocaleTimeString();
+        document.getElementById("updated").textContent = `Timeframe: ${currentTF.toUpperCase()} • Updated: ${now}`;
+      } catch (err) {
+        document.getElementById("signal").textContent = "Data load error. Internet check කරන්න.";
+      }
+    }
+
+    loadData();
+    setInterval(loadData, 60000);
+  </script>
+</body>
+</html>
