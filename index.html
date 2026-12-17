@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>Spot Gold Signal Pro</title>
+  <meta name="theme-color" content="#0b1120" />
+  <title>Spot Gold Pro Calculator</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -12,7 +12,7 @@
       background: #0b1120;
       color: #f8fafc;
       margin: 0;
-      padding: 16px;
+      padding: 14px;
       display: flex;
       justify-content: center;
       min-height: 100vh;
@@ -22,7 +22,7 @@
       max-width: 440px;
       background: #131c31;
       border-radius: 20px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 12px 32px rgba(0,0,0,0.5);
       border: 1px solid #1e293b;
       height: fit-content;
@@ -33,136 +33,90 @@
       align-items: center;
       margin-bottom: 12px;
     }
-    .header h2 {
-      margin: 0;
-      font-size: 1.25rem;
-      color: #facc15;
-    }
+    .header h2 { margin: 0; font-size: 1.2rem; color: #facc15; }
     .badge {
-      background: #1e293b;
-      color: #94a3b8;
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 0.75rem;
-      font-weight: 600;
+      background: #1e293b; color: #94a3b8;
+      padding: 4px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 600;
     }
     .price-box {
       text-align: center;
       background: #0f172a;
-      padding: 18px;
+      padding: 14px;
       border-radius: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       border: 1px solid #1e293b;
     }
-    .price {
-      font-size: 2.3rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      color: #ffffff;
-    }
-    .sub-price {
-      font-size: 0.8rem;
-      color: #64748b;
-      margin-top: 4px;
-    }
-    .tf-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .price { font-size: 2.1rem; font-weight: 800; color: #fff; }
+    .sub-price { font-size: 0.78rem; color: #64748b; margin-top: 4px; }
+    .tf-row { display: flex; gap: 8px; margin-bottom: 12px; }
     .tf-btn {
-      flex: 1;
-      padding: 8px;
-      border: 1px solid #334155;
-      background: #0f172a;
-      color: #cbd5e1;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
+      flex: 1; padding: 8px; border: 1px solid #334155;
+      background: #0f172a; color: #cbd5e1; border-radius: 8px;
+      font-weight: 600; cursor: pointer;
     }
-    .tf-btn.active {
-      background: #facc15;
-      color: #0f172a;
-      border-color: #facc15;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .stat {
-      background: #0f172a;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid #1e293b;
-    }
-    .stat-label {
-      font-size: 0.75rem;
-      color: #94a3b8;
-      margin-bottom: 4px;
-    }
-    .stat-val {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
+    .tf-btn.active { background: #facc15; color: #0f172a; border-color: #facc15; }
     .signal-box {
-      padding: 16px;
-      border-radius: 14px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 1rem;
-      margin-bottom: 14px;
-      line-height: 1.4;
+      padding: 14px; border-radius: 14px; text-align: center;
+      font-weight: 700; font-size: 0.98rem; margin-bottom: 12px; line-height: 1.4;
     }
     .wait { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .ready { background: #713f12; color: #fde047; border: 1px solid #eab308; }
     .buy { background: #14532d; color: #4ade80; border: 1px solid #22c55e; }
+    .calc-box {
+      background: #0f172a; border: 1px solid #1e293b;
+      border-radius: 14px; padding: 14px; margin-bottom: 12px;
+    }
+    .calc-title {
+      font-size: 0.85rem; color: #facc15; font-weight: 700; margin-bottom: 10px;
+    }
+    .input-row { display: flex; gap: 10px; margin-bottom: 10px; }
+    .input-group { flex: 1; }
+    .input-group label { display: block; font-size: 0.72rem; color: #94a3b8; margin-bottom: 4px; }
+    .input-group input {
+      width: 100%; padding: 9px 10px; border-radius: 8px;
+      border: 1px solid #334155; background: #1e293b; color: #fff;
+      font-size: 0.95rem; font-weight: 700;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .stat {
+      background: #131c31; padding: 10px; border-radius: 10px; border: 1px solid #1e293b;
+    }
+    .stat-label { font-size: 0.7rem; color: #94a3b8; margin-bottom: 3px; }
+    .stat-val { font-size: 0.98rem; font-weight: 700; }
+    .green { color: #4ade80; }
+    .red { color: #f87171; }
+    .yellow { color: #facc15; }
+    .bar-wrap {
+      background: #1e293b; border-radius: 99px; height: 10px; overflow: hidden; margin-top: 6px;
+    }
+    .bar { height: 100%; background: #facc15; width: 0%; transition: width 0.3s; }
     .checks {
-      background: #0f172a;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      font-size: 0.85rem;
+      background: #0f172a; border-radius: 12px; padding: 10px 12px;
+      margin-bottom: 12px; font-size: 0.82rem;
     }
     .check-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 6px 0;
-      border-bottom: 1px solid #1e293b;
+      display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #1e293b;
     }
     .check-item:last-child { border-bottom: none; }
     .ok { color: #4ade80; font-weight: bold; }
     .no { color: #f87171; font-weight: bold; }
     .refresh-btn {
-      width: 100%;
-      padding: 14px;
-      background: #facc15;
-      color: #0f172a;
-      border: none;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
+      width: 100%; padding: 13px; background: #facc15; color: #0f172a;
+      border: none; border-radius: 12px; font-size: 0.98rem; font-weight: 700; cursor: pointer;
     }
-    .refresh-btn:active { opacity: 0.85; }
-    .footer {
-      text-align: center;
-      font-size: 0.75rem;
-      color: #64748b;
-      margin-top: 12px;
-    }
+    .footer { text-align: center; font-size: 0.72rem; color: #64748b; margin-top: 10px; }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="header">
-      <h2>PAXG / USDT</h2>
-      <span class="badge">Binance Spot Live</span>
+      <h2>PAXG / USDT Spot</h2>
+      <span class="badge">Live Signal + Calc</span>
     </div>
 
     <div class="price-box">
       <div id="price" class="price">Loading...</div>
-      <div id="updated" class="sub-price">Fetching live data...</div>
+      <div id="updated" class="sub-price">Fetching Binance live data...</div>
     </div>
 
     <div class="tf-row">
@@ -171,40 +125,78 @@
       <button class="tf-btn" onclick="setTF('4h', this)">4H</button>
     </div>
 
-    <div class="grid">
-      <div class="stat">
-        <div class="stat-label">50 EMA</div>
-        <div id="ema50" class="stat-val">-</div>
+    <div id="signal" class="signal-box wait">Checking entry time...</div>
+
+    <div class="calc-box">
+      <div class="calc-title">Setup Accuracy & Entry Score</div>
+      <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:700;">
+        <span>Confluence Score</span>
+        <span id="scoreText" class="yellow">0%</span>
       </div>
-      <div class="stat">
-        <div class="stat-label">200 EMA</div>
-        <div id="ema200" class="stat-val">-</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">RSI (14)</div>
-        <div id="rsi" class="stat-val">-</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Trend Status</div>
-        <div id="trend" class="stat-val">-</div>
-      </div>
+      <div class="bar-wrap"><div id="scoreBar" class="bar"></div></div>
     </div>
 
-    <div id="signal" class="signal-box wait">Checking strategy rules...</div>
+    <div class="calc-box">
+      <div class="calc-title">Spot Trade Calculator (Enter $ Amount)</div>
+      <div class="input-row">
+        <div class="input-group">
+          <label>ඔයාගේ Dollar ගාණ (USDT)</label>
+          <input type="number" id="usdt" value="100" min="1" oninput="updateCalc()" />
+        </div>
+        <div class="input-group">
+          <label>Risk % (SL Distance)</label>
+          <input type="number" id="riskPct" value="1.5" step="0.1" min="0.2" oninput="updateCalc()" />
+        </div>
+      </div>
+      <div class="grid" style="margin-bottom:0;">
+        <div class="stat">
+          <div class="stat-label">Buy Amount (PAXG)</div>
+          <div id="paxgAmt" class="stat-val">-</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Entry Price</div>
+          <div id="entryPrice" class="stat-val">-</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Stop-Loss (SL)</div>
+          <div id="slPrice" class="stat-val red">-</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Take-Profit (TP 1:2)</div>
+          <div id="tpPrice" class="stat-val green">-</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Max Loss (SL hit)</div>
+          <div id="maxLoss" class="stat-val red">-</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Est. Profit (TP hit)</div>
+          <div id="estProfit" class="stat-val green">-</div>
+        </div>
+      </div>
+    </div>
 
     <div class="checks">
       <div class="check-item"><span>Price > 200 EMA (Uptrend)</span><span id="c1">-</span></div>
       <div class="check-item"><span>Near 50 EMA (Pullback Zone)</span><span id="c2">-</span></div>
-      <div class="check-item"><span>RSI Dip < 40 & Recovery</span><span id="c3">-</span></div>
+      <div class="check-item"><span>RSI < 42 Dip & Recovery</span><span id="c3">-</span></div>
       <div class="check-item"><span>Bullish Trigger Candle</span><span id="c4">-</span></div>
     </div>
 
-    <button class="refresh-btn" onclick="loadData()">Refresh Signal Now</button>
-    <div class="footer">Auto-refresh every 60s • Verify Support & News before entry</div>
+    <div class="grid">
+      <div class="stat"><div class="stat-label">50 EMA</div><div id="ema50" class="stat-val">-</div></div>
+      <div class="stat"><div class="stat-label">200 EMA</div><div id="ema200" class="stat-val">-</div></div>
+      <div class="stat"><div class="stat-label">RSI (14)</div><div id="rsi" class="stat-val">-</div></div>
+      <div class="stat"><div class="stat-label">Trend</div><div id="trend" class="stat-val">-</div></div>
+    </div>
+
+    <button class="refresh-btn" onclick="loadData()">Refresh Signal & Calc</button>
+    <div class="footer">Auto-refresh 60s • Score is rule-confluence %, not guaranteed win rate</div>
   </div>
 
   <script>
     let currentTF = '1h';
+    let lastPrice = 0;
 
     function setTF(tf, btn) {
       currentTF = tf;
@@ -216,9 +208,7 @@
     function calcEMA(data, period) {
       const k = 2 / (period + 1);
       let ema = data.slice(0, period).reduce((a, b) => a + b, 0) / period;
-      for (let i = period; i < data.length; i++) {
-        ema = data[i] * k + ema * (1 - k);
-      }
+      for (let i = period; i < data.length; i++) ema = data[i] * k + ema * (1 - k);
       return ema;
     }
 
@@ -226,18 +216,35 @@
       let gains = 0, losses = 0;
       for (let i = closes.length - period; i < closes.length; i++) {
         const diff = closes[i] - closes[i - 1];
-        if (diff >= 0) gains += diff;
-        else losses -= diff;
+        if (diff >= 0) gains += diff; else losses -= diff;
       }
       if (losses === 0) return 100;
-      const rs = (gains / period) / (losses / period);
-      return 100 - (100 / (1 + rs));
+      return 100 - (100 / (1 + ((gains / period) / (losses / period))));
     }
 
     function setCheck(id, pass) {
       const el = document.getElementById(id);
       el.textContent = pass ? "PASS ✓" : "NO ✗";
       el.className = pass ? "ok" : "no";
+    }
+
+    function updateCalc() {
+      if (!lastPrice) return;
+      const usdt = parseFloat(document.getElementById('usdt').value) || 0;
+      const riskPct = parseFloat(document.getElementById('riskPct').value) || 1.5;
+
+      const qty = usdt / lastPrice;
+      const sl = lastPrice * (1 - riskPct / 100);
+      const tp = lastPrice * (1 + (riskPct * 2) / 100); // 1:2 Risk-to-Reward
+      const loss = usdt * (riskPct / 100);
+      const profit = loss * 2;
+
+      document.getElementById('paxgAmt').textContent = qty.toFixed(5) + " PAXG";
+      document.getElementById('entryPrice').textContent = "$" + lastPrice.toFixed(2);
+      document.getElementById('slPrice').textContent = "$" + sl.toFixed(2);
+      document.getElementById('tpPrice').textContent = "$" + tp.toFixed(2);
+      document.getElementById('maxLoss').textContent = "-$" + loss.toFixed(2);
+      document.getElementById('estProfit').textContent = "+$" + profit.toFixed(2);
     }
 
     async function loadData() {
@@ -249,7 +256,7 @@
         const closes = klines.map(k => parseFloat(k[4]));
         const opens = klines.map(k => parseFloat(k[1]));
 
-        const lastClose = closes[closes.length - 1];
+        lastPrice = closes[closes.length - 1];
         const prevClose = closes[closes.length - 2];
         const lastOpen = opens[opens.length - 1];
 
@@ -258,35 +265,41 @@
         const rsi = calcRSI(closes, 14);
         const prevRsi = calcRSI(closes.slice(0, -1), 14);
 
-        const c1 = lastClose > ema200;
-        const c2 = lastClose >= ema50 * 0.992 && lastClose <= ema50 * 1.015;
+        const c1 = lastPrice > ema200;
+        const c2 = lastPrice >= ema50 * 0.992 && lastPrice <= ema50 * 1.015;
         const c3 = prevRsi < 42 && rsi >= 40;
-        const c4 = lastClose > lastOpen && lastClose > prevClose;
+        const c4 = lastPrice > lastOpen && lastPrice > prevClose;
 
-        document.getElementById("price").textContent = "$" + lastClose.toFixed(2);
+        setCheck("c1", c1); setCheck("c2", c2); setCheck("c3", c3); setCheck("c4", c4);
+
+        const passed = [c1, c2, c3, c4].filter(Boolean).length;
+        const score = passed * 25;
+        document.getElementById("scoreText").textContent = score + "% (" + passed + "/4)";
+        document.getElementById("scoreBar").style.width = score + "%";
+
+        document.getElementById("price").textContent = "$" + lastPrice.toFixed(2);
         document.getElementById("ema50").textContent = "$" + ema50.toFixed(2);
         document.getElementById("ema200").textContent = "$" + ema200.toFixed(2);
         document.getElementById("rsi").textContent = rsi.toFixed(2);
         document.getElementById("trend").textContent = c1 ? "BULLISH" : "BEARISH";
         document.getElementById("trend").style.color = c1 ? "#4ade80" : "#f87171";
 
-        setCheck("c1", c1);
-        setCheck("c2", c2);
-        setCheck("c3", c3);
-        setCheck("c4", c4);
-
         const sig = document.getElementById("signal");
-        if (c1 && c2 && c3 && c4) {
+        const now = new Date().toLocaleTimeString();
+        if (score === 100) {
           sig.className = "signal-box buy";
-          sig.textContent = "🚨 BUY SETUP DETECTED! Check Support & set SL/TP (1:2)";
+          sig.textContent = `🚨 BEST ENTRY TIME (${now}) — BUY SPOT NOW!`;
+        } else if (score === 75) {
+          sig.className = "signal-box ready";
+          sig.textContent = `⏳ ALMOST READY (${score}%) — Wait for final rule`;
         } else {
           sig.className = "signal-box wait";
-          sig.textContent = "WAIT — සියලුම කොන්දේසි සම්පූර්ණ වී නැත";
+          sig.textContent = `WAIT (${score}%) — Spot entry එකට තාම වෙලාව නෙවෙයි`;
         }
 
-        const now = new Date().toLocaleTimeString();
-        document.getElementById("updated").textContent = `Timeframe: ${currentTF.toUpperCase()} • Updated: ${now}`;
-      } catch (err) {
+        document.getElementById("updated").textContent = `TF: ${currentTF.toUpperCase()} • Updated: ${now}`;
+        updateCalc();
+      } catch (e) {
         document.getElementById("signal").textContent = "Data load error. Internet check කරන්න.";
       }
     }
